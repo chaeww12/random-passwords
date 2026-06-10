@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>비밀번호 생성기 & 강도 검사기</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-color:#f4f4f4;
+    text-align:center;
+    padding:50px;
+}
+
+.container{
+    background:white;
+    max-width:500px;
+    margin:auto;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#333;
+}
+
+input, button{
+    padding:10px;
+    margin:10px;
+    font-size:16px;
+}
+
+button{
+    cursor:pointer;
+}
+
+#passwordDisplay{
+    font-size:20px;
+    font-weight:bold;
+    color:#0066cc;
+    margin:15px;
+}
+
+#strengthResult{
+    font-size:18px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔐 비밀번호 생성기 & 강도 검사기</h1>
+
+    <h3>랜덤 비밀번호 생성</h3>
+
+    <input type="number" id="length" value="12" min="4" max="50">
+    <button onclick="generatePassword()">생성</button>
+
+    <div id="passwordDisplay"></div>
+
+    <hr>
+
+    <h3>비밀번호 강도 검사</h3>
+
+    <input type="text" id="userPassword" placeholder="비밀번호 입력">
+    <button onclick="checkStrength()">검사</button>
+
+    <div id="strengthResult"></div>
+</div>
+
+<script>
+function generatePassword() {
+    const chars =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+
+    let length = document.getElementById("length").value;
+    let password = "";
+
+    for(let i=0; i<length; i++){
+        password += chars.charAt(
+            Math.floor(Math.random() * chars.length)
+        );
+    }
+
+    document.getElementById("passwordDisplay").innerText =
+    password;
+}
+
+function checkStrength() {
+
+    let password =
+    document.getElementById("userPassword").value;
+
+    let score = 0;
+
+    if(password.length >= 8) score++;
+    if(/[a-z]/.test(password)) score++;
+    if(/[A-Z]/.test(password)) score++;
+    if(/[0-9]/.test(password)) score++;
+    if(/[!@#$%^&*]/.test(password)) score++;
+
+    let result = "";
+
+    if(score <= 2){
+        result = "🔴 약함";
+    }
+    else if(score <= 4){
+        result = "🟡 보통";
+    }
+    else{
+        result = "🟢 강함";
+    }
+
+    document.getElementById("strengthResult").innerText =
+    result;
+}
+</script>
+
+</body>
+</html>
